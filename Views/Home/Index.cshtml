@@ -1,0 +1,208 @@
+﻿@model LmsPoc.Web.Models.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "LMS POC";
+}
+
+<h1>LMS POC (cmi5 / xAPI)</h1>
+
+<ul class="nav nav-tabs" id="contentTabs" role="tablist">
+    <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#mp4-panel">MP4</button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pdf-panel">PDF</button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#scorm-panel">SCORM</button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#xapi-panel">xAPI</button>
+    </li>
+</ul>
+
+<div class="tab-content mt-3">
+
+    <!-- ================= MP4 ================= -->
+    <div class="tab-pane fade show active" id="mp4-panel">
+        <h3>@Model.Mp4Content.Title</h3>
+
+        <video id="mp4-player" width="640" controls src="@Model.Mp4Content.Url"></video>
+
+        <hr />
+        <h5>MP4 Aksiyon</h5>
+
+        <div class="row">
+            <div class="col-md-3">
+                <label>Kullanıcı</label>
+                <input id="mp4-userId" class="form-control" value="demo-user" />
+            </div>
+            <div class="col-md-3">
+                <label>Verb</label>
+                <select id="mp4-verb" class="form-select">
+                    <option value="played">played</option>
+                    <option value="paused">paused</option>
+                    <option value="progressed">progressed</option>
+                    <option value="completed">completed</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label>ContentId</label>
+                <input id="mp4-contentId" class="form-control" value="@Model.Mp4Content.Id" readonly />
+            </div>
+        </div>
+
+        <label class="mt-2">Context</label>
+        <textarea id="mp4-context" class="form-control"></textarea>
+
+        <button id="mp4-send-btn" class="btn btn-primary mt-2">Statement Gönder</button>
+
+        <h6 class="mt-3">JSON Preview</h6>
+        <pre id="mp4-json-preview" class="border bg-light p-2"></pre>
+
+        <h6>Loglar</h6>
+        <div id="mp4-logs"></div>
+    </div>
+
+    <!-- ================= PDF ================= -->
+    <div class="tab-pane fade" id="pdf-panel">
+        <h3>@Model.PdfContent.Title</h3>
+
+        <iframe src="@Model.PdfContent.Url"
+                width="100%" height="500"
+                style="border:1px solid #ccc"></iframe>
+
+        <hr />
+        <h5>PDF Aksiyon</h5>
+
+        <div class="row">
+            <div class="col-md-3">
+                <label>Kullanıcı</label>
+                <input id="pdf-userId" class="form-control" value="demo-user" />
+            </div>
+            <div class="col-md-3">
+                <label>Verb</label>
+                <select id="pdf-verb" class="form-select">
+                    <option value="opened">opened</option>
+                    <option value="closed">closed</option>
+                    <option value="completed">completed</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label>ContentId</label>
+                <input id="pdf-contentId" class="form-control" value="@Model.PdfContent.Id" readonly />
+            </div>
+        </div>
+
+        <label class="mt-2">Context</label>
+        <textarea id="pdf-context" class="form-control"></textarea>
+
+        <button id="pdf-send-btn" class="btn btn-primary mt-2">Statement Gönder</button>
+
+        <h6 class="mt-3">JSON Preview</h6>
+        <pre id="pdf-json-preview" class="border bg-light p-2"></pre>
+
+        <h6>Loglar</h6>
+        <div id="pdf-logs"></div>
+    </div>
+
+    <!-- ================= SCORM ================= -->
+    <div class="tab-pane fade" id="scorm-panel">
+        <h3>@Model.ScormContent.Title</h3>
+
+        <iframe src="@Model.ScormContent.Url"
+                width="100%"
+                height="500"
+                style="border:1px solid #ccc">
+        </iframe>
+
+        <hr />
+        <h5>SCORM Aksiyon</h5>
+
+        <input id="scorm-userId" class="form-control mb-1" value="demo-user" />
+
+        <select id="scorm-verb" class="form-select mb-1">
+            <option value="initialized">initialized</option>
+            <option value="suspended">suspended</option>
+            <option value="completed">completed</option>
+        </select>
+
+        <input id="scorm-contentId"
+               class="form-control mb-1"
+               value="@Model.ScormContent.Id"
+               readonly />
+
+        <textarea id="scorm-context"
+                  class="form-control"
+                  placeholder="Context"></textarea>
+
+        <button id="scorm-send-btn"
+                class="btn btn-primary mt-2">
+            Statement Gönder
+        </button>
+
+        <h6 class="mt-3">JSON Preview</h6>
+        <pre id="scorm-json-preview" class="border bg-light p-2"></pre>
+
+        <h6>Loglar</h6>
+        <div id="scorm-logs"></div>
+    </div>
+
+
+    <!-- ================= xAPI ================= -->
+    <div class="tab-pane fade" id="xapi-panel">
+        <h3>@Model.XapiContent.Title</h3>
+
+        <p>xAPI içerik URL: <strong>@Model.XapiContent.Url</strong></p>
+
+        <hr />
+        <h5>xAPI Aksiyon</h5>
+
+        <input id="xapi-userId" class="form-control mb-1" value="demo-user" />
+        <select id="xapi-verb" class="form-select mb-1">
+            <option value="experienced">experienced</option>
+            <option value="answered">answered</option>
+            <option value="completed">completed</option>
+        </select>
+        <input id="xapi-contentId" class="form-control mb-1" value="@Model.XapiContent.Id" readonly />
+        <textarea id="xapi-context" class="form-control"></textarea>
+
+        <button id="xapi-send-btn" class="btn btn-primary mt-2">Statement Gönder</button>
+
+        <pre id="xapi-json-preview" class="border bg-light p-2"></pre>
+        <div id="xapi-logs"></div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/lmsMp4.js"></script>
+    <script src="~/js/lmsPdf.js"></script>
+    <script src="~/js/lmsScorm.js"></script>
+    <script src="~/js/lmsXapi.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            LmsMp4.init({
+                apiBaseUrl: "/api/cmi5",
+                contentType: "Mp4"
+            });
+
+            LmsPdf.init({
+                apiBaseUrl: "/api/cmi5",
+                contentType: "Pdf"
+            });
+
+            LmsScorm.init({
+                apiBaseUrl: "/api/cmi5",
+                contentType: "Scorm"
+            });
+
+            LmsXapi.init({
+                apiBaseUrl: "/api/cmi5",
+                contentType: "Xapi"
+            });
+        });
+    </script>
+}
